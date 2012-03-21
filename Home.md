@@ -1,4 +1,5 @@
-Welcome to the TissueStack wiki!
+TissueStack is awesome.
+
 
 ```bash
 indir="03-nuc"
