@@ -1,5 +1,6 @@
 Welcome to the TissueStack wiki!
 
+```
     indir="03-nuc"
     
     tmpdir="tmp"
@@ -7,3 +8,4 @@ Welcome to the TissueStack wiki!
     
    resdir="$tmpdir/res"
    mkdir -p $resdir
+```
