@@ -1,15 +1,12 @@
 
+This program is made to run on the server side of the TissueStack project.
 
-This program is made to run on the server side of the Tissue Stack project.
-
-This program is made to be flexible and open to new functionalities.
-
-To achieve this, a plugin system has been implemented in order to make as easy as possible the development of new functionalities.
+This program is made to be flexible and open to new functionality. To achieve this, a plugin system has been implemented in order to ease the development of future functionality.
 
 # Usage:
 ## I. In the Shell
 
-`TissueStack [MINC FILE]`
+`TissueStack [file.mnc]`
 
 ## II. In the internal prompt command
 
@@ -21,24 +18,23 @@ To achieve this, a plugin system has been implemented in order to make as easy a
 
 # Plugins:
 ## I) Introduction
-The plugin system loads on the fly shared libraries (*.so) call the function “init” of the plugin and after that start it. Each plugins is executed in a separate thread.
+The plugin system loads shared libraries (*.so) on the fly. Call the "init" function of the plugin and after that start it. Each plugin is executed in a separate thread.
  	
-## II) Technical aspect
+## II) Technical details
 
 ### I) Introduction
 The core of the system provides 3 (for the moment) native functions to interact with plugins: load | start | unload.
-All those functions are callable through the prompt command integrated on the core.
+All these functions are callable through the command prompt integrated in the core.
 
 ### II) Structures
 
-All the following structed are provided to share informations between the core and the plugin, some of them contains also internal core variable that have been omitted from the following presentation.
-In order to have access to all the information needed the core system provides those structure :
+All the following structures are provided to share information between the core and the plugin, some of them contain internal core variables that have been omitted from the following documentation.
+In order to have access to all the information needed the core system provides these structures:
 * t_plugin
 
-This structure contains all the basics information about the plugin
+This structure contains all the basic information about the plugin
 
-    
-    int             error; // variable which contains general errors
+    int             error; // variable that contains general errors
     int             busy; // variable initialized to 0, if this variable is set to 1 the plugin can't be started again until this variable is set again to 0.
     char            *name; // the name of the plugin entered on the load function.
     char            *path; // path of the shared library
@@ -50,7 +46,7 @@ This structure contains all the basics information about the plugin
 
 This structure is received on the init|start|unload function of the plugin it contains some general information:
 
-    char            **commands; // Array of string which each string is an argument entered on the prompt when the start function is called.
+    char            **commands; // Array of strings. Each string is an argument entered on the prompt when the start function is called.
     char            *name; // name of the plugin
     char            *path; // path of the plugin
     t_plugin        *this; // pointer to a plugin structure which represents the current plugin 
@@ -59,7 +55,7 @@ This structure is received on the init|start|unload function of the plugin it co
 
 - t_tissue_stack:
 
-This structure is the main structure of the core, which contains all the core information:
+This structure is the main structure of the core, it contains all the core information:
 
     t_vol          *volume; // pointer to the volume structure
     t_plugin       *first; // pointer to the first plugin of the chained list
@@ -103,11 +99,11 @@ All the plugins must provide the following functions:
 
 ### III) Compilation
 
-Firstly To compile a plugin is needed to create object files (*.o) with the gcc flag -c, those files need to be also compiled with the flag -fPIC (essential for shared libraries)
+To compile a plugin, create object files (*.o) with gcc flags "-c", these files also need to be compiled with the flag -fPIC (essential for shared libraries)
 
 e.g. `gcc -c *.c -fPIC`
 
-Secondly the object files need to be compiled normally with an additional flag; -shared. This create a shared library used by the program.
+Secondly the object files need to be compiled normally with an additional flag; -shared. This creates a shared library used by the program.
 
 e.g. `gcc -o name.so -shared *.o`
 
@@ -115,7 +111,7 @@ e.g. `gcc -o name.so -shared *.o`
 
 ## I) Os’s
 
-Unfortunately for the moment the program and its plugins can run only on a Linux system
+For the moment the program and its plugins can run only on a Linux system
 	
 ## II) Libraries dependency
 
