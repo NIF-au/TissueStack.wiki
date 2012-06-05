@@ -49,11 +49,32 @@ Is possible also to enlarge, minimise or lower the resolution (in order to have 
 
 The following arguments are mandatory when the plugin is started through the prompt of the TissueStack Server.
 - The 1st(string) argument is the path of the MINC file in order to identify the volume.
-- The 2nd(int) and 3rd(int) argument are respectively the first slice and the last slice to extract in the 1st dimension of the volume
-- The 4th(int) and 5th(int) argument are respectively the first slice and the last slice to extract in the 2nd dimension of the volume
-- The 6th(int) and 7th(int) argument are respectively the first slice and the last slice to extract in the 3nd dimension of the volume
+- The 2nd(int) and 3rd(int) arguments are respectively the first slice and the last slice to extract in the 1st dimension of the volume, meaning all the slices within this range will be extracted. These two arguments can be equal to -1 to not consider the dimension. If the 3rd argument is equal to zero, all the slices, starting from the one indicated by the 2nd parameter until the last one of this dimension, will be extracted. 
+- The 4th(int) and 5th(int) arguments are respectively the first slice and the last slice to extract in the 2nd dimension of the volume, meaning all the slices within this range will be extracted. These two arguments can be equal to -1 to not consider the dimension. If the 5th argument is equal to zero, all the slices, starting from the one indicated by the 4th parameter until the last one of this dimension, will be extracted.
+- The 6th(int) and 7th(int) arguments are respectively the first slice and the last slice to extract in the 3nd dimension of the volume, meaning all the slices within this range will be extracted. These two arguments can be equal to -1 to not consider the dimension. If the 7th argument is equal to zero, all the slices, starting from the one indicated by the 6th parameter until the last one of this dimension, will be extracted.
 - The 8th(float) argument is a scale factor used to enlarge or minimise the image(s) generated. When this argument is 1 the image(s) generated is not scaled, under 1 the image is minimised and upper 1 the image(s) is enlarged.
 - The 9th(int) argument is a lower resolution factor used to minimise the quality and weight of the image(s)
+- The 10th(int) argument is the size in pixel of the the square cropped of the image(s). This argument can be -1 to invalidate this options and get the entire image(s).
+- The 11th(int) argument is the starting `Y` row (starting from the upper left corner) of the cropping area.
+- The 12th(int) argument is the starting `X` point of each row. 
+
+_Example:_
+
+The following command line mean, that all the slices of all the dimensions will be extracted in the original size and original resolution of the data stored in the volume.
+
+`start <PNG Extractor name> /volume/path/file.mnc 0 0 0 0 0 0 1 1 -1 0 0`
+
+The following command line mean, that the 80th slice of the 1st dimension will be extracted in half size and original resolution of the data stored in the volume.
+
+`start <PNG Extractor name> /volume/path/file.mnc 80 81 -1 -1 -1 -1 0.5 1 -1 0 0`
+
+The following command line mean, that a portion of 256x256 pixel starting from the point 100,200 of the slices between the 120th slice and the 132th of the 1st dimension will be extracted in the double of the size and half of the resolution of the data stored in the volume.
+
+`start <PNG Extractor name> /volume/path/file.mnc -1 -1 120 132 -1 -1 2 2 256 100 200`
+
+>N.B.:
+If the start method is called by another plugin through the functions `(*plug_actions)(t_tissue_stack *general, char *command_line, void *box)` (contained int the t_tissue_stack structure) is possible to put a FILE * to the last argument, in this case all the images will be written in this FILE.
+
 
 ## III) Technical details
 
