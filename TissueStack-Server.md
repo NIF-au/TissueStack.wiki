@@ -1,4 +1,3 @@
-
 This program is made to run on the server side of the TissueStack project.
 
 This program is made to be flexible and open to new functionality. To achieve this, a plugin system has been implemented in order to ease the development of future functionality.
@@ -12,15 +11,51 @@ This program is made to be flexible and open to new functionality. To achieve th
 
 `load <plugin name> [PATH]`
 
+Load (by calling the function `init()` contained in the plugin) and attribute a name to a plugin. The `PATH` indicate the path associate to a shared library (*.so).
+
 `start <plugin name> [options …]`
+
+Start the plugin (designed by the name chosen in the `load`command). The plugin is started by calling the function `start()` contained in it. This command can be followed by arguments unique to each plugin.
 
 `unload <plugin name>`
 
+Unload the plugin (designed by the name chosen in the `load`command). The plugin is unloaded by calling the function `unload` contained in it. This command free the memory associated to the plugin.
+
+`list <volumes | plugins> [--verbose]`
+
+List all the volumes or plugins loaded inside of the server. The `--verbose`option can be added in order to get further information.
+
+`file <load | unload> [file.mnc]`
+
+Load or unload a volume linked to a MINC file.
+
+
 # Plugins:
 ## I) Introduction
-The plugin system loads shared libraries (*.so) on the fly. Call the "init" function of the plugin and after that start it. Each plugin is executed in a separate thread.
- 	
-## II) Technical details
+The plugin system loads shared libraries (*.so) on the fly. Call the `init()` function of the plugin and after that start it. Each plugin is executed in a separate thread.
+
+## II) Existent plugins
+
+### PNG Extractor
+
+#### Description
+
+The PNG Extractor plugin extract data from the minc file in order to generate images files (*.png) of a slice, a portion of a slice or multiple slices.
+Is possible also to enlarge, minimise or lower the resolution (in order to have light files) of the image(s) generated.
+
+/!\ Work only in 3 dimensions
+
+#### Arguments and configuration
+
+The following arguments are mandatory when the plugin is started through the prompt of the TissueStack Server.
+- The 1st(string) argument is the path of the MINC file in order to identify the volume.
+- The 2nd(int) and 3rd(int) argument are respectively the first slice and the last slice to extract in the 1st dimension of the volume
+- The 4th(int) and 5th(int) argument are respectively the first slice and the last slice to extract in the 2nd dimension of the volume
+- The 6th(int) and 7th(int) argument are respectively the first slice and the last slice to extract in the 3nd dimension of the volume
+- The 8th(float) argument is a scale factor used to enlarge or minimise the image(s) generated. When this argument is 1 the image(s) generated is not scaled, under 1 the image is minimised and upper 1 the image(s) is enlarged.
+- The 9th(int) argument is a lower resolution factor used to minimise the quality and weight of the image(s)
+
+## III) Technical details
 
 ### I) Introduction
 The core of the system provides 3 (for the moment) native functions to interact with plugins: load | start | unload.
@@ -82,7 +117,7 @@ This structure contains all the informations relative to the thread pool.
     int            tasks_to_do; // number of task to perform
     void           (*add)(void *(*function)(void *), void *args, t_thread_pool *p); // function pointer on the “add task” function in the thread pool. This pointer can be used by a plugin to add tasks on the thread pool.
 
-## III) How to build a plugin
+## IV) How to build a plugin
 
 ### I) Requirements
 
