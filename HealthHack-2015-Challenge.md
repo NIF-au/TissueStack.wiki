@@ -10,7 +10,7 @@ The sizes of the various types of data can be seen below:
 
 ![Image data sizes](https://github.com/NIF-au/TissueStack/blob/gh-pages/images/hhc-03.jpg)
 
-Note that all of this data is 3D and thus the interface will only show a current tri-planar view through the planes of the volume
+Note that all of this data is 3D and thus the interface will only show a current tri-planar view through the planes of the volume. The current interface is developed on Github and called [TissueStack](https://github.com/NIF-au/TissueStack/) we provide binaries for the major linux platforms.
 
 # Challenge
 
