@@ -8,7 +8,7 @@ A detailed overview of the interface and how it works can be seen on [YouTube](h
 
 The sizes of the various types of data can be seen below:
 
-![Image data sizes](https://github.com/NIF-au/TissueStack/blob/gh-pages/images/hhc-02.png)
+![Image data sizes](https://github.com/NIF-au/TissueStack/blob/gh-pages/images/hhc-03.png)
 
 Note that all of this data is 3D and thus the interface will only show a current tri-planar view through the planes of the volume
 
@@ -26,3 +26,5 @@ Thought needs to be given as to how tracings and annotations work beyond a 2D pl
 
 ## Stretch Goal
 Collaborative annotation across multiple instances of TissueStack. We have diverse groups of researchers working from multiple sites in Australia (and internationally). Ideally each volume should be traced by the combined knowledge and skill of multiple experts. Being able to collaboratively annotate images would be a fantastic boon to science ala google docs and other collaborative tools.
+
+![Image data sizes](https://github.com/NIF-au/TissueStack/blob/gh-pages/images/hhc-04.png)
